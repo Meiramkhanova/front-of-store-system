@@ -1,0 +1,267 @@
+{
+  "info": {
+    "name": "Logistics Manager HW4",
+    "_postman_id": "6f11a8f0-7c42-4c4e-a4c0-4f9c5a2a0004",
+    "description": "JWT-authenticated Logistics Manager API collection",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api"
+    },
+    {
+      "key": "jwt",
+      "value": "PASTE_ACCESS_TOKEN_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health (public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Sign up",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/signup",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"new_operator\", \"email\": \"operator@example.com\", \"password\": \"Password123!\"}"
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"identity\": \"demo_user_1\", \"password\": \"Password123!\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "if (pm.response.code === 200) { pm.collectionVariables.set('jwt', pm.response.json().access_token); }"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Current profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/profile"
+      }
+    },
+    {
+      "name": "Update username",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/username",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"username\": \"updated_operator\"}"
+        }
+      }
+    },
+    {
+      "name": "Change password",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/password",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"current_password\": \"Password123!\", \"new_password\": \"NewPassword123!\"}"
+        }
+      }
+    },
+    {
+      "name": "List deliveries (public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/deliveries"
+      }
+    },
+    {
+      "name": "Create delivery (JWT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/deliveries",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"customer\": \"Example Customer\", \"destination\": \"Almaty\", \"status\": \"Pending\", \"tag_ids\": [1, 2]}"
+        }
+      }
+    },
+    {
+      "name": "Update delivery (JWT)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/deliveries/11",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\": \"In Transit\"}"
+        }
+      }
+    },
+    {
+      "name": "Delete delivery (JWT)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/deliveries/11"
+      }
+    },
+    {
+      "name": "List tags (public)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/tags"
+      }
+    },
+    {
+      "name": "Create tag (JWT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tags",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Returnable\"}"
+        }
+      }
+    },
+    {
+      "name": "Update tag (JWT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/tags/11",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Returnable updated\"}"
+        }
+      }
+    },
+    {
+      "name": "Delete tag (JWT)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/tags/11"
+      }
+    },
+    {
+      "name": "Delete account (JWT)",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/account"
+      }
+    }
+  ]
+}

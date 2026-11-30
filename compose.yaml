@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: logistics_hw4_db
+    environment:
+      POSTGRES_USER: logistics_user
+      POSTGRES_PASSWORD: logistics_password
+      POSTGRES_DB: logistics_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U logistics_user -d logistics_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+  backend:
+    build: ./backend
+    container_name: logistics_hw4_backend
+    environment:
+      DATABASE_URL: postgresql+psycopg2://logistics_user:logistics_password@db:5432/logistics_db
+      JWT_SECRET_KEY: change-this-secret-before-production
+      FLASK_DEBUG: "0"
+    ports: ["5000:5000"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    container_name: logistics_hw4_frontend
+    ports: ["5173:80"]
+    depends_on: [backend]
+    restart: unless-stopped
+volumes:
+  postgres_data:
