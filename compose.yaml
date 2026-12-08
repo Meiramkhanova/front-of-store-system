@@ -1,36 +1,38 @@
 services:
   db:
     image: postgres:16-alpine
-    container_name: logistics_hw4_db
+    container_name: clothing_store_db
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: logistics_user
-      POSTGRES_PASSWORD: logistics_password
-      POSTGRES_DB: logistics_db
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+      POSTGRES_DB: clothing_store
+      POSTGRES_USER: store_user
+      POSTGRES_PASSWORD: store_password
+    ports: ["5432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U logistics_user -d logistics_db"]
+      test: ["CMD-SHELL", "pg_isready -U store_user -d clothing_store"]
       interval: 5s
       timeout: 5s
-      retries: 10
-    restart: unless-stopped
+      retries: 15
   backend:
-    build: ./backend
-    container_name: logistics_hw4_backend
+    build: .
+    container_name: clothing_store_api
+    restart: unless-stopped
     environment:
-      DATABASE_URL: postgresql+psycopg2://logistics_user:logistics_password@db:5432/logistics_db
-      JWT_SECRET_KEY: change-this-secret-before-production
-      FLASK_DEBUG: "0"
+      DATABASE_URL: postgresql+psycopg://store_user:store_password@db:5432/clothing_store
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-local-coursework-secret-change-me}
+      JWT_ACCESS_TOKEN_EXPIRES: 3600
     ports: ["5000:5000"]
     depends_on:
       db:
         condition: service_healthy
-    restart: unless-stopped
   frontend:
     build: ./frontend
-    container_name: logistics_hw4_frontend
-    ports: ["5173:80"]
-    depends_on: [backend]
+    container_name: clothing_store_frontend
     restart: unless-stopped
+    environment:
+      VITE_API_URL: http://localhost:5000/api
+    ports: ["5173:5173"]
+    depends_on: [backend]
 volumes:
   postgres_data:

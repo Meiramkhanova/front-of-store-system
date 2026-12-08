@@ -1,7 +1,10 @@
-node_modules/
-dist/
-.env
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
+.env
+.idea/
 .pytest_cache/
+
+.idea/
+.venv/
+.env
