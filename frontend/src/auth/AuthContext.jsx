@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
-import { Navigate } from "react-router-dom";
 import { api } from "../api/client";
 
 const Auth = createContext(null);
@@ -32,6 +31,11 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const updateUser = (nextUser) => {
+    localStorage.setItem("user", JSON.stringify(nextUser));
+    setUser(nextUser);
+  };
+
   useEffect(() => {
     const expired = () => logout();
     window.addEventListener("auth-expired", expired);
@@ -43,13 +47,8 @@ export function AuthProvider({ children }) {
   }, []);
 
   return (
-    <Auth.Provider value={{ user, token, login, logout }}>
+    <Auth.Provider value={{ user, token, login, logout, updateUser }}>
       {children}
     </Auth.Provider>
   );
-}
-
-export function Protected({ children }) {
-  const { token } = useAuth();
-  return token ? children : <Navigate to="/login" replace />;
 }

@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Trash2, Package, LoaderCircle } from "lucide-react";
+import { Plus, Trash2, Package } from "lucide-react";
 import { api } from "../api/client";
-import Shell from "../components/Shell";
+import PageHeader from "../components/PageHeader";
+import Loading from "../components/Loading";
+import ErrorBanner from "../components/ErrorBanner";
 
 export default function Orders() {
   const [orders, setOrders] = useState([]);
@@ -76,17 +78,13 @@ export default function Orders() {
   }
 
   return (
-    <Shell>
-      <section className="page-head">
-        <div>
-          <p className="eyebrow">SHOP OPERATIONS</p>
-          <h1>Orders List</h1>
-          <p className="muted">
-            View and manage all customer orders in one place.
-          </p>
-        </div>
-      </section>
-      {err && <div className="error banner">{err}</div>}
+    <>
+      <PageHeader
+        eyebrow="SHOP OPERATIONS"
+        title="Orders List"
+        description="View and manage all customer orders in one place."
+      />
+      <ErrorBanner message={err} />
       <div className="panel order-create">
         <h3>Record a customer order</h3>
         <div className="order-form">
@@ -129,9 +127,7 @@ export default function Orders() {
         </div>
       </div>
       {loading ? (
-        <div className="loading">
-          <LoaderCircle className="spin" /> Loading orders…
-        </div>
+        <Loading text="Loading orders…" />
       ) : (
         <>
           <div className="stats">
@@ -204,6 +200,6 @@ export default function Orders() {
           </div>
         </>
       )}
-    </Shell>
+    </>
   );
 }

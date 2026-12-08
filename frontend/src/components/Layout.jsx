@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
 import {
   ShoppingBag,
   UserRound,
@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "../auth/AuthContext";
 
-export default function Shell({ children }) {
+export default function Layout() {
   const { user, logout } = useAuth();
 
   return (
@@ -52,7 +52,7 @@ export default function Shell({ children }) {
             <i /> API connected
           </span>
         </header>
-        {children}
+        <Outlet />
       </main>
     </div>
   );

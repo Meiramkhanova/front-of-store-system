@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { Plus, Trash2, Pencil, LoaderCircle } from "lucide-react";
+import { Plus, Trash2, Pencil } from "lucide-react";
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
-import Shell from "../components/Shell";
+import PageHeader from "../components/PageHeader";
+import Loading from "../components/Loading";
+import ErrorBanner from "../components/ErrorBanner";
 
 const EMPTY_FORM = {
   name: "",
@@ -82,26 +84,20 @@ export default function Products() {
   }
 
   return (
-    <Shell>
-      <section className="page-head">
-        <div>
-          <p className="eyebrow">STORE INVENTORY</p>
-          <h1>Products</h1>
-          <p className="muted">
-            Manage your product catalogue and keep track of stock levels.
-          </p>
-        </div>
+    <>
+      <PageHeader
+        eyebrow="STORE INVENTORY"
+        title="Products"
+        description="Manage your product catalogue and keep track of stock levels.">
         {token && (
           <button className="primary" onClick={() => open()}>
             <Plus size={17} /> Add product
           </button>
         )}
-      </section>
-      {err && <div className="error banner">{err}</div>}
+      </PageHeader>
+      <ErrorBanner message={err} />
       {loading ? (
-        <div className="loading">
-          <LoaderCircle className="spin" /> Loading collection…
-        </div>
+        <Loading text="Loading collection…" />
       ) : (
         <>
           <div className="stats">
@@ -182,6 +178,6 @@ export default function Products() {
           </form>
         </div>
       )}
-    </Shell>
+    </>
   );
 }

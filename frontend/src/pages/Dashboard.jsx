@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from "react";
-import { Package, LoaderCircle, ClipboardList } from "lucide-react";
+import { Package, ClipboardList } from "lucide-react";
 import { api } from "../api/client";
-import Shell from "../components/Shell";
+import PageHeader from "../components/PageHeader";
+import Loading from "../components/Loading";
+import ErrorBanner from "../components/ErrorBanner";
 
 export default function Dashboard() {
   const [products, setProducts] = useState([]);
@@ -23,21 +25,15 @@ export default function Dashboard() {
   const pending = orders.filter((o) => o.status === "pending");
 
   return (
-    <Shell>
-      <section className="page-head">
-        <div>
-          <p className="eyebrow">STORE OVERVIEW</p>
-          <h1>Dashboard</h1>
-          <p className="muted">
-            A quick overview of your inventory and customer orders.
-          </p>
-        </div>
-      </section>
-      {err && <div className="error banner">{err}</div>}
+    <>
+      <PageHeader
+        eyebrow="STORE OVERVIEW"
+        title="Dashboard"
+        description="A quick overview of your inventory and customer orders."
+      />
+      <ErrorBanner message={err} />
       {loading ? (
-        <div className="loading">
-          <LoaderCircle className="spin" /> Loading dashboard…
-        </div>
+        <Loading text="Loading dashboard…" />
       ) : (
         <>
           <div className="stats dashboard-stats">
@@ -107,6 +103,6 @@ export default function Dashboard() {
           </div>
         </>
       )}
-    </Shell>
+    </>
   );
 }

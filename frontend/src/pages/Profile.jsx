@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from "react";
 import { api } from "../api/client";
 import { useAuth } from "../auth/AuthContext";
-import Shell from "../components/Shell";
+import PageHeader from "../components/PageHeader";
+import ErrorBanner from "../components/ErrorBanner";
 
 export default function Profile() {
-  const { user } = useAuth();
+  const { user, updateUser } = useAuth();
   const [me, setMe] = useState(null);
   const [username, setUsername] = useState(user?.username || "");
   const [password, setPassword] = useState({
@@ -35,7 +36,7 @@ export default function Profile() {
         body: JSON.stringify({ username }),
       });
       setMe({ ...me, user: d.user });
-      localStorage.setItem("user", JSON.stringify(d.user));
+      updateUser(d.user);
       setMsg("Username updated successfully");
     } catch (e) {
       setErr(e.message);
@@ -61,17 +62,13 @@ export default function Profile() {
   }
 
   return (
-    <Shell>
-      <section className="page-head">
-        <div>
-          <p className="eyebrow">ACCOUNT SETTINGS</p>
-          <h1>Your profile</h1>
-          <p className="muted">
-            Manage your personal information and security.
-          </p>
-        </div>
-      </section>
-      {err && <div className="error banner">{err}</div>}
+    <>
+      <PageHeader
+        eyebrow="ACCOUNT SETTINGS"
+        title="Your profile"
+        description="Manage your personal information and security."
+      />
+      <ErrorBanner message={err} />
       {msg && <div className="success banner">{msg}</div>}
       <div className="profile-grid">
         <section className="panel">
@@ -141,6 +138,6 @@ export default function Profile() {
           </form>
         </section>
       </div>
-    </Shell>
+    </>
   );
 }
